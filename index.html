@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahana Coffee & Space - Pekanbaru</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tema Warna -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#C2410C', // Warna Terracotta/Basket
+                            brown: '#432818',  // Warna Kopi Espresso
+                            cream: '#FFF7ED',  // Background Hangat
+                            dark: '#1F1F1F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS Tambahan */
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(67, 40, 24, 0.8));
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-gray-800 pb-20 md:pb-0 font-sans">
+
+    <!-- A. HEADER (NAVBAR) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-orange rounded-lg rotate-3 group-hover:rotate-0 transition-transform flex items-center justify-center text-white shadow-lg">
+                    <i data-lucide="coffee" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-xl leading-none text-brand-brown tracking-wide">BAHANA</span>
+                    <span class="text-xs font-bold text-brand-orange tracking-widest">COFFEE & SPACE</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-gray-600 hover:text-brand-orange font-medium text-sm uppercase tracking-wider transition-colors">Home</a>
+                <a href="#menu" class="text-gray-600 hover:text-brand-orange font-medium text-sm uppercase tracking-wider transition-colors">Menu</a>
+                <a href="#fasilitas" class="text-gray-600 hover:text-brand-orange font-medium text-sm uppercase tracking-wider transition-colors">Basket</a>
+                <a href="#ulasan" class="text-gray-600 hover:text-brand-orange font-medium text-sm uppercase tracking-wider transition-colors">Ulasan</a>
+                
+                <a href="https://wa.me/6281226263063" target="_blank" 
+                   class="bg-brand-brown text-white px-6 py-2 rounded-full font-bold text-sm hover:bg-brand-orange transition-colors flex items-center gap-2 shadow-md">
+                   <i data-lucide="phone" class="w-4 h-4"></i> Reservasi
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-btn" class="md:hidden text-brand-brown hover:text-brand-orange transition-colors">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100">
+            <div class="flex flex-col p-4 gap-2">
+                <a href="#home" class="mobile-link px-4 py-3 rounded-lg hover:bg-brand-cream text-brand-brown font-medium flex items-center gap-3">
+                    <i data-lucide="home" class="w-5 h-5"></i> Home
+                </a>
+                <a href="#menu" class="mobile-link px-4 py-3 rounded-lg hover:bg-brand-cream text-brand-brown font-medium flex items-center gap-3">
+                    <i data-lucide="utensils" class="w-5 h-5"></i> Menu Andalan
+                </a>
+                <a href="#fasilitas" class="mobile-link px-4 py-3 rounded-lg hover:bg-brand-cream text-brand-brown font-medium flex items-center gap-3">
+                    <i data-lucide="trophy" class="w-5 h-5"></i> Sewa Lapangan
+                </a>
+                <a href="#lokasi" class="mobile-link px-4 py-3 rounded-lg hover:bg-brand-cream text-brand-brown font-medium flex items-center gap-3">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i> Lokasi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- B. HERO SECTION -->
+    <section id="home" class="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image Split -->
+        <div class="absolute inset-0 z-0 grid grid-cols-2">
+            <!-- Image 1: Warm Coffee Shop Vibe (Updated) -->
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover col-span-2 md:col-span-1" alt="Coffee Aesthetic">
+            <!-- Image 2: Night Basketball Court (Updated) -->
+            <img src="https://images.unsplash.com/photo-1505666287802-931dc83948e9?auto=format&fit=crop&q=80&w=2070" class="w-full h-full object-cover hidden md:block" alt="Basketball Court">
+        </div>
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 hero-gradient z-10"></div>
+
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto mt-16">
+            <div class="inline-flex items-center gap-2 bg-brand-orange/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6 shadow-lg border border-white/20">
+                <i data-lucide="zap" class="w-3 h-3"></i> Coffee • Eatery • Sport
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight text-shadow">
+                KOPI NIKMAT,<br>
+                <span class="text-brand-orange italic">BASKET</span> SEMANGAT
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Tempat nongkrong unik di Tangkerang Tengah. Nikmati <span class="text-brand-orange font-bold">Mie Ayam</span> legendaris kami setelah lelah bermain basket.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-brand-orange text-white px-8 py-4 rounded-xl font-bold hover:bg-orange-700 transition-all transform hover:-translate-y-1 shadow-xl flex items-center justify-center gap-2 border-b-4 border-orange-800">
+                    <i data-lucide="utensils" class="w-5 h-5"></i> Lihat Menu
+                </a>
+                <a href="#fasilitas" class="bg-white text-brand-brown px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-all transform hover:-translate-y-1 shadow-xl flex items-center justify-center gap-2 border-b-4 border-gray-300">
+                    <i data-lucide="trophy" class="w-5 h-5"></i> Sewa Lapangan
+                </a>
+            </div>
+            
+            <!-- Quick Info -->
+            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 text-white/90 text-sm font-medium">
+                <div class="flex items-center justify-center gap-2 bg-black/30 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i> 4.6 (95 Ulasan)
+                </div>
+                <div class="flex items-center justify-center gap-2 bg-black/30 px-4 py-2 rounded-full backdrop-blur-sm">
+                    <i data-lucide="clock" class="w-4 h-4 text-brand-orange"></i> Buka sampai 23.00
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- C. FASILITAS (BASKET) -->
+    <section id="fasilitas" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Image Grid -->
+                <div class="order-2 md:order-1 relative">
+                    <div class="absolute -top-4 -left-4 w-20 h-20 bg-brand-cream rounded-full z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-brand-orange/10 rounded-full z-0"></div>
+                    <div class="grid grid-cols-2 gap-4 relative z-10">
+                        <!-- Image 3: Basketball Shoes (Updated) -->
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=1000" class="rounded-2xl shadow-xl w-full h-52 object-cover transform translate-y-8 hover:scale-105 transition-transform duration-500" alt="Basketball Shoes">
+                        <!-- Image 4: Basketball Hoop (Updated) -->
+                        <img src="https://images.unsplash.com/photo-1519861531473-920026393112?auto=format&fit=crop&q=80&w=1000" class="rounded-2xl shadow-xl w-full h-52 object-cover hover:scale-105 transition-transform duration-500" alt="Basketball Hoop">
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="order-1 md:order-2">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="h-1 w-10 bg-brand-orange"></span>
+                        <span class="text-brand-orange font-bold tracking-widest uppercase text-sm">Fasilitas Unggulan</span>
+                    </div>
+                    <h2 class="text-4xl font-heading font-bold text-brand-brown mb-6">Main Basket Tanpa Ribet</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                        Bahana Space bukan sekadar kedai kopi biasa. Kami menyediakan lapangan basket outdoor yang berkualitas untuk komunitas dan hobi Anda. Lupa bawa peralatan? Tenang saja.
+                    </p>
+                    
+                    <ul class="space-y-6 mb-8">
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-cream transition-colors">
+                            <div class="bg-brand-orange p-3 rounded-lg text-white shadow-md">
+                                <i data-lucide="footprints" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <strong class="text-brand-brown text-lg block mb-1">Sewa Sepatu & Bola</strong>
+                                <span class="text-sm text-gray-500">Tersedia berbagai ukuran sepatu dan bola basket standar pertandingan untuk kamu sewa.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-brand-cream transition-colors">
+                            <div class="bg-brand-orange p-3 rounded-lg text-white shadow-md">
+                                <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <strong class="text-brand-brown text-lg block mb-1">Lapangan Terawat</strong>
+                                <span class="text-sm text-gray-500">Kebersihan lapangan selalu terjaga, jaring ring utuh, dan pencahayaan cukup untuk malam hari.</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="p-4 bg-brand-cream border-l-4 border-brand-orange rounded-r-lg italic text-gray-700">
+                        "Anak sering main basket aja di sini. Lapangannya bagus." <br>
+                        <span class="text-sm font-bold text-brand-orange mt-2 block">— Review Google Maps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. MENU ANDALAN -->
+    <section id="menu" class="py-20 bg-brand-brown text-white relative overflow-hidden">
+        <!-- Decoration Background -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/basketball.png');"></div>
+        <i data-lucide="coffee" class="absolute -right-10 top-10 w-64 h-64 text-white/5 rotate-12"></i>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-2 block">Taste The Best</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-4">Menu Favorit Bahana</h2>
+                <p class="text-gray-300">Harga Terjangkau: <span class="text-brand-orange font-bold">Rp 25.000 - Rp 50.000</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Menu Item 1 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-brand-orange transition-all group cursor-default">
+                    <div class="w-16 h-16 bg-brand-orange rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-orange-900/50 group-hover:scale-110 transition-transform">
+                        <i data-lucide="soup" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-2 text-brand-cream">Mie Ayam Bahana</h3>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">"Best menu! Kaldu gurih sampai tekstur mienya enak banget."</p>
+                    <span class="inline-block px-3 py-1 bg-brand-orange/20 text-brand-orange text-xs font-bold rounded-full border border-brand-orange/30">BEST SELLER</span>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-brand-orange transition-all group cursor-default">
+                    <div class="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="utensils-crossed" class="w-8 h-8 text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-2 text-brand-cream">Nasi Goreng Spesial</h3>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">Porsi kenyang dengan topping melimpah, rasa gurih pas di lidah.</p>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-brand-orange transition-all group cursor-default">
+                    <div class="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="cup-soda" class="w-8 h-8 text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-2 text-brand-cream">Butterscotch Latte</h3>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">"Yummy banget, bikin lupa bayar!" Perpaduan kopi dan manis creamy.</p>
+                    <span class="inline-block px-3 py-1 bg-brand-orange/20 text-brand-orange text-xs font-bold rounded-full border border-brand-orange/30">SIGNATURE</span>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-brand-orange transition-all group cursor-default">
+                    <div class="w-16 h-16 bg-brand-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="circle-dot" class="w-8 h-8 text-brand-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-2 text-brand-cream">Bakso Aci</h3>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">Pedas, hangat, dan segar. Teman pas buat cemilan sore hari.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. ULASAN & GALLERY -->
+    <section id="ulasan" class="py-20 bg-brand-cream">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center text-brand-brown mb-4">Kata Mereka</h2>
+            <p class="text-center text-gray-500 mb-12">Ulasan asli dari Google Maps</p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <!-- Review Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border-t-4 border-brand-orange relative group">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-gray-100 w-12 h-12 group-hover:text-brand-orange/10 transition-colors"></i>
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed min-h-[80px]">"Untuk makanannya best terutama mie ayamnya dari kaldu sampai mienya. Minuman signature nya overall nice."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-brown text-white rounded-full flex items-center justify-center font-heading font-bold">I</div>
+                        <div>
+                            <div class="font-bold text-brand-brown text-sm">Iqram Deza Pratama</div>
+                            <div class="text-xs text-gray-400">Local Guide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border-t-4 border-brand-orange relative group">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-gray-100 w-12 h-12 group-hover:text-brand-orange/10 transition-colors"></i>
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed min-h-[80px]">"Enak, Nyaman, Tenang. Makanan dan Minuman enak. Lapangannya juga bagus. Kebersihan terjaga. Sering kasih promo menarik."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-brown text-white rounded-full flex items-center justify-center font-heading font-bold">M</div>
+                        <div>
+                            <div class="font-bold text-brand-brown text-sm">Marcus Lee</div>
+                            <div class="text-xs text-gray-400">Local Guide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-shadow border-t-4 border-brand-orange relative group">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-gray-100 w-12 h-12 group-hover:text-brand-orange/10 transition-colors"></i>
+                    <div class="flex text-yellow-500 mb-4 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed min-h-[80px]">"Konsep menarik, owner pekerja keras, salut! Mie Rebus nyaa Nagih… tambah lagi Butterscotch nya."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-brown text-white rounded-full flex items-center justify-center font-heading font-bold">R</div>
+                        <div>
+                            <div class="font-bold text-brand-brown text-sm">Rufy Rahmaan</div>
+                            <div class="text-xs text-gray-400">Pengunjung</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="group overflow-hidden rounded-xl h-48 relative">
+                    <!-- Gallery 1: Latte Art (Updated) -->
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Latte Art">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="group overflow-hidden rounded-xl h-48 relative">
+                    <!-- Gallery 2: Nasi Goreng/Food (Updated) -->
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Nasi Goreng Fried Rice">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="group overflow-hidden rounded-xl h-48 relative">
+                    <!-- Gallery 3: Playing Basketball (Updated) -->
+                    <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Playing Basketball">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div class="group overflow-hidden rounded-xl h-48 relative">
+                    <!-- Gallery 4: Cafe Vibes (Updated) -->
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Cafe Vibes">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. LOKASI -->
+    <section id="lokasi" class="bg-brand-dark text-white">
+        <div class="flex flex-col md:flex-row">
+            <div class="w-full md:w-1/3 p-12 flex flex-col justify-center relative overflow-hidden">
+                <!-- Pattern Overlay -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-orange opacity-20 rounded-full blur-3xl transform translate-x-10 -translate-y-10"></div>
+                
+                <h2 class="text-3xl font-heading font-bold mb-8 text-brand-orange relative z-10">Mampir Yuk!</h2>
+                
+                <div class="space-y-8 relative z-10">
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-brand-orange/20 p-2 rounded-lg text-brand-orange">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg mb-1">Alamat</p>
+                            <p class="text-gray-300 text-sm leading-relaxed">Jl. Bahana Ujung No.59, Tangkerang Tengah, Kec. Marpoyan Damai, Kota Pekanbaru, Riau 28124</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-brand-orange/20 p-2 rounded-lg text-brand-orange">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg mb-1">Jam Operasional</p>
+                            <p class="text-gray-300 text-sm">Buka Setiap Hari</p>
+                            <p class="text-brand-orange font-bold">s/d 23.00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="bg-brand-orange/20 p-2 rounded-lg text-brand-orange">
+                            <i data-lucide="phone" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-lg mb-1">Kontak</p>
+                            <p class="text-gray-300 text-sm">0812-2626-3063</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-2/3 h-80 md:h-auto bg-gray-800 relative group">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.658793092289!2d101.4287513!3d0.4947918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5aec116040001%3A0xf6702c2f21156828!2sBahana%20Coffee%20%26%20Space!5e0!3m2!1sen!2sid!4v1714200000000!5m2!1sen!2sid" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    class="grayscale group-hover:grayscale-0 transition-all duration-500">
+                </iframe>
+                <div class="absolute inset-0 bg-black/20 pointer-events-none group-hover:bg-transparent transition-colors"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. FOOTER -->
+    <footer class="bg-brand-brown text-white py-8 border-t border-white/10 text-center">
+        <div class="flex justify-center items-center gap-2 mb-2">
+             <i data-lucide="coffee" class="w-5 h-5 text-brand-orange"></i>
+             <span class="font-heading font-bold tracking-wide">BAHANA SPACE</span>
+        </div>
+        <p class="text-sm text-gray-400">© 2024 Bahana Coffee & Space. All Rights Reserved.</p>
+        <p class="text-xs text-gray-500 mt-2">Sporty Vibe, Cozy Taste.</p>
+    </footer>
+
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full z-50 flex shadow-[0_-4px_10px_rgba(0,0,0,0.1)]">
+        <a href="https://maps.app.goo.gl/FCWR+P5" target="_blank"
+           class="w-1/2 bg-white text-brand-brown py-4 flex items-center justify-center gap-2 font-bold border-t border-gray-200 active:bg-gray-100 transition-colors">
+            <i data-lucide="map" class="w-5 h-5"></i> Rute Maps
+        </a>
+        <a href="https://wa.me/6281226263063" target="_blank"
+           class="w-1/2 bg-brand-orange text-white py-4 flex items-center justify-center gap-2 font-bold active:bg-orange-700 transition-colors">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Chat Owner
+        </a>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Navbar Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'bg-white/95');
+                navbar.classList.remove('bg-white/90');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-white/95');
+                navbar.classList.add('bg-white/90');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
